@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ESP32 经典项目合集：网页控制、摄像头、气象站、WLED、蓝牙音箱、墨水屏、ESPHome、小智、Wi-Fi 人体感知、Meshtastic、复古掌机和自动浇花。">
+  <title>ESP32 经典项目合集</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#projects">跳到项目列表</a>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">给刚拿到 ESP32 的你</p>
+      <h1>点石成金<br><span>ESP32 经典项目合集</span></h1>
+      <p class="lede">一块带 Wi-Fi 和蓝牙的小板子，可以变成网页开关、摄像头、会说话的助手，甚至不用摄像头也能感觉到房间里有人走动。下面挑了 16 个经典、也够有意思的项目。每个都写了它做什么、难度、大概要准备什么，以及核对过的教程或仓库。</p>
+      <div class="hero-meta">
+        <span>16 个项目</span>
+        <span>按难度和类别筛选</span>
+        <span>适合手机浏览</span>
+      </div>
+    </div>
+    <div class="chip" aria-hidden="true">
+      <div class="chip-board">
+        <div class="chip-pins left"></div>
+        <div class="chip-pins right"></div>
+        <div class="chip-core">
+          <span>ESP32</span>
+          <small>Wi-Fi · BLE</small>
+        </div>
+        <div class="chip-antenna"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="note" aria-label="开始之前">
+      <h2>开始之前</h2>
+      <ul>
+        <li>先确认板子上的芯片型号。经典 ESP32、ESP32-S3、ESP32-C3 的蓝牙和固件支持并不一样。</li>
+        <li>多数入门教程用 Arduino IDE。小智、CSI 这类项目更常走 ESP-IDF，按对应仓库的说明来。</li>
+        <li>链接指向原作者的教程或仓库。配件以原页面为准，这里只写起步时通常需要的东西。</li>
+      </ul>
+    </section>
+
+    <section class="toolbar" aria-label="筛选">
+      <div class="filters">
+        <p class="filter-label" id="diff-label">难度</p>
+        <div class="chips" role="group" aria-labelledby="diff-label">
+          <button type="button" class="chip-btn is-on" data-filter="difficulty" data-value="all">全部</button>
+          <button type="button" class="chip-btn" data-filter="difficulty" data-value="入门">入门</button>
+          <button type="button" class="chip-btn" data-filter="difficulty" data-value="进阶">进阶</button>
+          <button type="button" class="chip-btn" data-filter="difficulty" data-value="挑战">挑战</button>
+        </div>
+      </div>
+      <div class="filters">
+        <p class="filter-label" id="cat-label">类别</p>
+        <div class="chips" role="group" aria-labelledby="cat-label">
+          <button type="button" class="chip-btn is-on" data-filter="category" data-value="all">全部</button>
+          <button type="button" class="chip-btn" data-filter="category" data-value="控制">控制</button>
+          <button type="button" class="chip-btn" data-filter="category" data-value="影像">影像</button>
+          <button type="button" class="chip-btn" data-filter="category" data-value="环境">环境</button>
+          <button type="button" class="chip-btn" data-filter="category" data-value="灯光">灯光</button>
+          <button type="button" class="chip-btn" data-filter="category" data-value="声音">声音</button>
+          <button type="button" class="chip-btn" data-filter="category" data-value="显示">显示</button>
+          <button type="button" class="chip-btn" data-filter="category" data-value="智能家居">智能家居</button>
+          <button type="button" class="chip-btn" data-filter="category" data-value="感知">感知</button>
+          <button type="button" class="chip-btn" data-filter="category" data-value="通信">通信</button>
+          <button type="button" class="chip-btn" data-filter="category" data-value="游戏">游戏</button>
+        </div>
+      </div>
+      <p class="count" id="count" aria-live="polite">显示 16 个项目</p>
+    </section>
+
+    <section id="projects" class="grid" aria-label="项目">
+      <article class="card" data-difficulty="入门" data-category="控制">
+        <div class="card-top"><span class="tag">控制</span><span class="level level-easy">入门</span></div>
+        <h3>Wi-Fi 网页控制</h3>
+        <p class="what">让 ESP32 自己开一个网页，用手机浏览器开关接在它上面的灯。</p>
+        <dl>
+          <div><dt>需要</dt><dd>ESP32 开发板、LED、电阻、面包板和跳线，以及 2.4 GHz Wi-Fi。</dd></div>
+        </dl>
+        <a class="go" href="https://randomnerdtutorials.com/esp32-web-server-arduino-ide/" target="_blank" rel="noopener noreferrer">教程：Random Nerd Tutorials</a>
+      </article>
+
+      <article class="card" data-difficulty="入门" data-category="影像">
+        <div class="card-top"><span class="tag">影像</span><span class="level level-easy">入门</span></div>
+        <h3>ESP32-CAM 视频流</h3>
+        <p class="what">用 ESP32-CAM 在浏览器里看实时画面，教程里还带人脸检测和识别示例。</p>
+        <dl>
+          <div><dt>需要</dt><dd>ESP32-CAM 模块。这块板通常没有 USB 口，还要一个 USB 转串口下载器。</dd></div>
+        </dl>
+        <a class="go" href="https://randomnerdtutorials.com/esp32-cam-video-streaming-face-recognition-arduino-ide/" target="_blank" rel="noopener noreferrer">教程：Random Nerd Tutorials</a>
+      </article>
+
+      <article class="card" data-difficulty="入门" data-category="环境">
+        <div class="card-top"><span class="tag">环境</span><span class="level level-easy">入门</span></div>
+        <h3>BME280 气象读数</h3>
+        <p class="what">读取温度、湿度和气压，是做桌面气象站的第一步。</p>
+        <dl>
+          <div><dt>需要</dt><dd>ESP32 开发板和 BME280 传感器模块。</dd></div>
+        </dl>
+        <a class="go" href="https://randomnerdtutorials.com/esp32-bme280-arduino-ide-pressure-temperature-humidity/" target="_blank" rel="noopener noreferrer">教程：Random Nerd Tutorials</a>
+      </article>
+
+      <article class="card" data-difficulty="入门" data-category="环境">
+        <div class="card-top"><span class="tag">环境</span><span class="level level-easy">入门</span></div>
+        <h3>网页仪表盘</h3>
+        <p class="what">把传感器读数做成网页上的仪表，用手机打开就能看。</p>
+        <dl>
+          <div><dt>需要</dt><dd>ESP32 开发板，以及教程示例用到的温湿度传感器。</dd></div>
+        </dl>
+        <a class="go" href="https://randomnerdtutorials.com/esp32-web-server-gauges/" target="_blank" rel="noopener noreferrer">教程：Random Nerd Tutorials</a>
+      </article>
+
+      <article class="card" data-difficulty="入门" data-category="灯光">
+        <div class="card-top"><span class="tag">灯光</span><span class="level level-easy">入门</span></div>
+        <h3>WLED 灯效</h3>
+        <p class="what">给可寻址 RGB 灯带刷上 WLED，用手机或网页切换颜色和动画。</p>
+        <dl>
+          <div><dt>需要</dt><dd>ESP32 开发板和 WS2812B 一类的数字 RGB 灯带，灯带电源要按灯珠数量单独考虑。</dd></div>
+        </dl>
+        <a class="go" href="https://kno.wled.ge/basics/getting-started/" target="_blank" rel="noopener noreferrer">入门：WLED 文档</a>
+        <a class="go secondary" href="https://github.com/wled/WLED" target="_blank" rel="noopener noreferrer">仓库：wled/WLED</a>
+      </article>
+
+      <article class="card" data-difficulty="进阶" data-category="声音">
+        <div class="card-top"><span class="tag">声音</span><span class="level level-mid">进阶</span></div>
+        <h3>蓝牙音箱接收</h3>
+        <p class="what">让经典 ESP32 作为蓝牙 A2DP 接收端，接收手机播放的声音，再从 I2S 输出。</p>
+        <dl>
+          <div><dt>需要</dt><dd>带经典蓝牙的 ESP32，以及 I2S 功放或解码板，例如库文档提到的接法。ESP32-S3、C3 没有经典蓝牙，不适合这个项目。</dd></div>
+        </dl>
+        <a class="go" href="https://github.com/pschatzmann/ESP32-A2DP" target="_blank" rel="noopener noreferrer">仓库：ESP32-A2DP</a>
+      </article>
+
+      <article class="card" data-difficulty="进阶" data-category="声音">
+        <div class="card-top"><span class="tag">声音</span><span class="level level-mid">进阶</span></div>
+        <h3>网络收音机</h3>
+        <p class="what">ESP32 连上 Wi-Fi，拉取网络电台的音频流，解码后送到功放和喇叭。</p>
+        <dl>
+          <div><dt>需要</dt><dd>ESP32 开发板、PCM5102 一类 I2S DAC、PAM8403 功放、喇叭，以及可选的 Nokia 5110 屏幕和按键。</dd></div>
+        </dl>
+        <a class="go" href="https://github.com/michelep/ESP32_WebRadio" target="_blank" rel="noopener noreferrer">仓库：ESP32_WebRadio</a>
+      </article>
+
+      <article class="card" data-difficulty="进阶" data-category="显示">
+        <div class="card-top"><span class="tag">显示</span><span class="level level-mid">进阶</span></div>
+        <h3>墨水屏天气看板</h3>
+        <p class="what">低功耗墨水屏定时拉取天气预报，并显示室内温湿度，适合做成挂在墙上的看板。</p>
+        <dl>
+          <div><dt>需要</dt><dd>项目示例用 FireBeetle 2 ESP32-E、墨水屏及转接板、BME280，电池供电可选。天气数据来自 OpenWeatherMap，需要 API key。</dd></div>
+        </dl>
+        <a class="go" href="https://github.com/lmarzen/esp32-weather-epd" target="_blank" rel="noopener noreferrer">仓库：esp32-weather-epd</a>
+      </article>
+
+      <article class="card" data-difficulty="入门" data-category="智能家居">
+        <div class="card-top"><span class="tag">智能家居</span><span class="level level-easy">入门</span></div>
+        <h3>ESPHome 智能家居</h3>
+        <p class="what">用配置文件给 ESP32 写智能家居固件，方便接到 Home Assistant，而不必先写一大段代码。</p>
+        <dl>
+          <div><dt>需要</dt><dd>一块 ESP32 开发板，以及能运行 ESPHome 的电脑。传感器按你想接入的设备再加。</dd></div>
+        </dl>
+        <a class="go" href="https://esphome.io/install/getting-started/" target="_blank" rel="noopener noreferrer">入门：ESPHome 文档</a>
+      </article>
+
+      <article class="card" data-difficulty="进阶" data-category="声音">
+        <div class="card-top"><span class="tag">声音</span><span class="level level-mid">进阶</span></div>
+        <h3>小智 AI 语音助手</h3>
+        <p class="what">在 ESP32 系列板子上做实时语音对话助手，设备负责唤醒和录音，云端负责理解和回答。</p>
+        <dl>
+          <div><dt>需要</dt><dd>带麦克风和喇叭的 ESP32 语音板更省事。官方列了 ESP32-S3-BOX-3 等支持板，也有 ESP32-S3 面包板教程。编译需要较新的 ESP-IDF。</dd></div>
+        </dl>
+        <a class="go" href="https://github.com/78/xiaozhi-esp32" target="_blank" rel="noopener noreferrer">仓库：xiaozhi-esp32</a>
+      </article>
+
+      <article class="card" data-difficulty="挑战" data-category="感知">
+        <div class="card-top"><span class="tag">感知</span><span class="level level-hard">挑战</span></div>
+        <h3>Wi-Fi 人体感知</h3>
+        <p class="what">读取 Wi-Fi 的信道状态信息 CSI，根据信号变化判断环境里有没有动作，不用摄像头。</p>
+        <dl>
+          <div><dt>需要</dt><dd>乐鑫说明 ESP32 全系列支持 CSI。一块板可以配合路由器做接收。它能看出动作变化，不能当成可靠的身份识别。</dd></div>
+        </dl>
+        <a class="go" href="https://github.com/espressif/esp-csi" target="_blank" rel="noopener noreferrer">仓库：espressif/esp-csi</a>
+        <a class="go secondary" href="https://github.com/ruvnet/RuView" target="_blank" rel="noopener noreferrer">相关项目：RuView</a>
+      </article>
+
+      <article class="card" data-difficulty="进阶" data-category="通信">
+        <div class="card-top"><span class="tag">通信</span><span class="level level-mid">进阶</span></div>
+        <h3>Meshtastic 网格通信</h3>
+        <p class="what">用 LoRa 做不依赖互联网和蜂窝网络的远距离文字消息和位置共享。</p>
+        <dl>
+          <div><dt>需要</dt><dd>带 LoRa 的 Meshtastic 兼容设备，其中不少基于 ESP32。普通只有 Wi-Fi 的 ESP32 开发板本身不能当 LoRa 电台。</dd></div>
+        </dl>
+        <a class="go" href="https://meshtastic.org/docs/getting-started/" target="_blank" rel="noopener noreferrer">入门：Meshtastic 文档</a>
+        <a class="go secondary" href="https://github.com/meshtastic/firmware" target="_blank" rel="noopener noreferrer">仓库：meshtastic/firmware</a>
+      </article>
+
+      <article class="card" data-difficulty="进阶" data-category="游戏">
+        <div class="card-top"><span class="tag">游戏</span><span class="level level-mid">进阶</span></div>
+        <h3>复古游戏掌机</h3>
+        <p class="what">在带屏幕和按键的 ESP32 掌机上运行复古游戏模拟器，例如 NES、Game Boy 和 Game Gear。</p>
+        <dl>
+          <div><dt>需要</dt><dd>官方支持的设备包括 ODROID-GO 和 MRGC-G32。普通 ESP32 开发板没有屏幕和按键，不能直接当掌机。</dd></div>
+        </dl>
+        <a class="go" href="https://github.com/ducalex/retro-go" target="_blank" rel="noopener noreferrer">仓库：ducalex/retro-go</a>
+      </article>
+
+      <article class="card" data-difficulty="进阶" data-category="环境">
+        <div class="card-top"><span class="tag">环境</span><span class="level level-mid">进阶</span></div>
+        <h3>自动浇花</h3>
+        <p class="what">根据土壤湿度决定是否开泵，土干了就浇水，并可以在网页里改配置。</p>
+        <dl>
+          <div><dt>需要</dt><dd>ESP32、电容式土壤湿度传感器、继电器和水泵。水泵电源不要直接从开发板取。</dd></div>
+        </dl>
+        <a class="go" href="https://github.com/Joghurt/Plantcare" target="_blank" rel="noopener noreferrer">仓库：Plantcare</a>
+        <a class="go secondary" href="https://www.instructables.com/ESP32-Soil-Moisture-Sensor-Pump/" target="_blank" rel="noopener noreferrer">分步教程：Instructables</a>
+      </article>
+
+      <article class="card" data-difficulty="入门" data-category="显示">
+        <div class="card-top"><span class="tag">显示</span><span class="level level-easy">入门</span></div>
+        <h3>廉价黄屏触摸板</h3>
+        <p class="what">ESP32-2432S028R，常被叫做 Cheap Yellow Display，自带 2.8 寸触摸屏，适合直接做小面板。</p>
+        <dl>
+          <div><dt>需要</dt><dd>一块 CYD 板和 USB 线。屏幕、触摸已经在板上，起步不必再接线。</dd></div>
+        </dl>
+        <a class="go" href="https://github.com/witnessmenow/ESP32-Cheap-Yellow-Display" target="_blank" rel="noopener noreferrer">仓库：Cheap Yellow Display</a>
+      </article>
+
+      <article class="card" data-difficulty="挑战" data-category="显示">
+        <div class="card-top"><span class="tag">显示</span><span class="level level-hard">挑战</span></div>
+        <h3>文字时钟</h3>
+        <p class="what">用字母面板把时间写成一句话，而不是显示数字，背后是 ESP32 和 RGB 灯珠矩阵。</p>
+        <dl>
+          <div><dt>需要</dt><dd>ESP32、约 11×10 的 RGB LED、RTC 模块和光线传感器。这个版本的外壳按激光切割来做，还需要焊接。</dd></div>
+        </dl>
+        <a class="go" href="https://github.com/t0mg/wordclock" target="_blank" rel="noopener noreferrer">仓库：t0mg/wordclock</a>
+      </article>
+    </section>
+
+    <p class="empty" id="empty" hidden>这个组合下没有项目，换一个筛选试试。</p>
+  </main>
+
+  <footer>
+    <p>链接都指向原作者页面。项目难度是按上手成本粗分的，不是官方评级。</p>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
