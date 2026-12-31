@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ESP32 经典项目合集：网页控制、摄像头、气象站、WLED、蓝牙音箱、墨水屏、ESPHome、小智、Wi-Fi 人体感知、Meshtastic、复古掌机和自动浇花。">
+  <meta name="description" content="ESP32 经典项目合集：网页控制、摄像头、气象站、WLED、蓝牙音箱、墨水屏、ESPHome、小智、Wi-Fi 人体感知、Meshtastic、复古掌机、自动浇花、ESP32 运行 Windows 3.1 和宇宙射线圣诞铃铛。">
   <title>ESP32 经典项目合集</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
@@ -15,9 +15,9 @@
     <div class="hero-inner">
       <p class="eyebrow">给刚拿到 ESP32 的你</p>
       <h1>点石成金<br><span>ESP32 经典项目合集</span></h1>
-      <p class="lede">一块带 Wi-Fi 和蓝牙的小板子，可以变成网页开关、摄像头、会说话的助手，甚至不用摄像头也能感觉到房间里有人走动。下面挑了 16 个经典、也够有意思的项目。每个都写了它做什么、难度、大概要准备什么，以及核对过的教程或仓库。</p>
+      <p class="lede">一块带 Wi-Fi 和蓝牙的小板子，可以变成网页开关、摄像头、会说话的助手，甚至不用摄像头也能感觉到房间里有人走动。下面挑了 18 个经典、也够有意思的项目。每个都写了它做什么、难度、大概要准备什么，以及核对过的教程或仓库。</p>
       <div class="hero-meta">
-        <span>16 个项目</span>
+        <span>18 个项目</span>
         <span>按难度和类别筛选</span>
         <span>适合手机浏览</span>
       </div>
@@ -71,7 +71,7 @@
           <button type="button" class="chip-btn" data-filter="category" data-value="游戏">游戏</button>
         </div>
       </div>
-      <p class="count" id="count" aria-live="polite">显示 16 个项目</p>
+      <p class="count" id="count" aria-live="polite">显示 18 个项目</p>
     </section>
 
     <section id="projects" class="grid" aria-label="项目">
@@ -237,6 +237,31 @@
           <div><dt>需要</dt><dd>ESP32、约 11×10 的 RGB LED、RTC 模块和光线传感器。这个版本的外壳按激光切割来做，还需要焊接。</dd></div>
         </dl>
         <a class="go" href="https://github.com/t0mg/wordclock" target="_blank" rel="noopener noreferrer">仓库：t0mg/wordclock</a>
+      </article>
+
+      <article class="card" data-difficulty="挑战" data-category="显示">
+        <div class="card-top"><span class="tag">显示</span><span class="level level-hard">挑战</span></div>
+        <h3>Brassyn Jr.：运行 Windows 3.1</h3>
+        <p class="what">基于 FabGL2 在 ESP32 上本地模拟 286 电脑，运行 MS-DOS 6.22 和 Windows 3.1，还能玩纸牌游戏。目前仍是实验项目。</p>
+        <dl>
+          <div><dt>需要</dt><dd>LilyGO TTGO VGA32（ESP32-PICO-D4）、VGA 显示器、PS/2 键盘和鼠标、microSD 卡，以及自行合法获取的 DOS 和 Windows 安装介质。编译使用 ESP-IDF 6.1.1。</dd></div>
+          <div><dt>作者与发现日期</dt><dd>James-HoneyBadger · 发现于 <time datetime="2026-12-30">2026-12-30</time></dd></div>
+        </dl>
+        <a class="go" href="https://github.com/James-HoneyBadger/Brassyn-Jr" target="_blank" rel="noopener noreferrer">仓库：James-HoneyBadger/Brassyn-Jr</a>
+        <a class="go secondary" href="https://www.reddit.com/r/esp32/comments/1ywsvbv/i_got_windows_31_running_on_an_esp32_and_actually/" target="_blank" rel="noopener noreferrer">原帖：Reddit r/esp32</a>
+      </article>
+
+      <article class="card" data-difficulty="挑战" data-category="感知">
+        <div class="card-top"><span class="tag">感知</span><span class="level level-hard">挑战</span></div>
+        <h3>The Bell：宇宙射线圣诞铃铛</h3>
+        <p class="what">开源圣诞挂饰，用上下两根塑料闪烁体探测缪子。缪子穿过两根闪烁体时闪青绿色灯并摇响小铜铃；普通背景辐射通常只打中一根，这时闪红灯。作者说放在桌上大约每分钟响一到两次，还可在网页上查看实时探测记录。</p>
+        <dl>
+          <div><dt>需要</dt><dd>ESP32-S3、定制电路板、两根塑料闪烁体和硅光电倍增管（SiPM）、微型舵机、RGB LED、小铜铃及 3D 打印遮光外壳。配件清单见原作者仓库。</dd></div>
+          <div><dt>作者与发现日期</dt><dd>Sean Hodgins（idlehandsdev）· 发现于 <time datetime="2026-12-30">2026-12-30</time></dd></div>
+        </dl>
+        <a class="go" href="https://github.com/idlehandsdev/the-bell" target="_blank" rel="noopener noreferrer">仓库：idlehandsdev/the-bell</a>
+        <a class="go secondary" href="https://hackaday.com/2026/12/29/a-muon-was-detected-to-ring-this-bell/" target="_blank" rel="noopener noreferrer">报道：Hackaday</a>
+        <a class="go secondary" href="https://circuitdigest.com/news/christmas-ornament-detects-cosmic-ray-muons-and-rings-a-brass-bell-for-every-hit" target="_blank" rel="noopener noreferrer">报道：Circuit Digest</a>
       </article>
     </section>
 
