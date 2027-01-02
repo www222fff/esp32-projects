@@ -38,6 +38,7 @@ python3 -m http.server 8080
 - `assets/style.css`：样式
 - `assets/app.js`：难度和类别筛选
 - `assets/favicon.svg`：站点图标
+- `esp32-wifi-radar/`：单块 ESP32-S3 裸板实测 Demo —— Wi-Fi CSI 隔空人体感知雷达（内嵌网页雷达 + 板载 RGB 灯联动）
 
 ## 说明
 
